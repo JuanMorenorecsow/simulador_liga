@@ -65,3 +65,13 @@ ARCHIVOS_ESCUDOS = {
     "América de Cali": ["america"],
     "Independiente Santa Fe": ["independiente_santafe", "santa_fe"],
 }
+
+# Resultados REALES de los cuadrangulares. Aquí es donde se actualiza la app para todos:
+# agrega una línea por partido jugado -> (fecha, local, visitante, goles_local, goles_visitante)
+# Los nombres deben ser idénticos a los del FIXTURE_CUADRANGULARES.
+RESULTADOS_REALES = [
+    (1, "Independiente Medellín", "Independiente Santa Fe", 1, 0),
+    (1, "Atlético Bucaramanga", "América de Cali", 2, 2),
+    (1, "Deportivo Cali", "Millonarios", 0, 0),
+    (1, "Once Caldas", "Atlético Nacional", 0, 0),
+]
