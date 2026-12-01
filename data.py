@@ -78,4 +78,8 @@ RESULTADOS_REALES = [
     (2, "América de Cali", "Deportivo Cali", 2, 1),
     (2, "Independiente Santa Fe", "Once Caldas", 3, 0),
     (2, "Atlético Nacional", "Independiente Medellín", 3, 1),
+    (3, "Deportivo Cali", "Atlético Bucaramanga", 1, 1),
+    (3, "Millonarios", "América de Cali", 0, 0),
+    (3, "Independiente Santa Fe", "Atlético Nacional", 1, 1),
+    (3, "Independiente Medellín", "Once Caldas", 1, 0),
 ]
