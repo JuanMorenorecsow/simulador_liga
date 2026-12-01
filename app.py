@@ -149,11 +149,15 @@ _desconocidos = [k for k in REALES if k not in _fixture_keys]
 if _desconocidos:
     st.warning(f"Revisa RESULTADOS_REALES en data.py: estos partidos no existen en el fixture: {_desconocidos}")
 
-# El simulador arranca con los resultados reales ya cargados en sus tarjetas
+# El simulador recibe cada resultado real nuevo en sus tarjetas (aunque la sesión ya estuviera abierta).
+# Se aplica una sola vez por partido: si después alguien lo cambia a mano, se respeta su cambio.
+_aplicados = st.session_state.setdefault("reales_aplicados", set())
 for _i, (_f, _g, _l, _v) in enumerate(FIXTURE_CUADRANGULARES):
-    if (_f, _l, _v) in REALES:
-        st.session_state.setdefault(f"gl_{_i}", REALES[(_f, _l, _v)][0])
-        st.session_state.setdefault(f"gv_{_i}", REALES[(_f, _l, _v)][1])
+    _k = (_f, _l, _v)
+    if _k in REALES and _k not in _aplicados:
+        st.session_state[f"gl_{_i}"], st.session_state[f"gv_{_i}"] = REALES[_k]
+        st.session_state.get("sim", {}).pop(_i, None)  # un resultado real reemplaza a uno simulado
+        _aplicados.add(_k)
 
 
 def _eq_res(nombre, lado):
